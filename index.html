@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>USER INFO • ID BOT</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#39ff14;--ink:#effff2}
+*{box-sizing:border-box;margin:0}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(#07122b,#0b3340 70%,#0d4a3a) fixed;padding:20px 16px 220px}
+svg{position:fixed;inset:auto 0 0;width:100%;height:55vh;z-index:-1;fill:none;stroke:var(--n);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--n))}
+main{max-width:640px;margin:auto;display:grid;gap:14px}
+section{background:#ffffff12;border:1px solid #ffffff30;border-radius:28px;padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 18px #39ff1430}
+h1{font-size:1.9rem;overflow-wrap:anywhere}h2{font-size:1.1rem;margin-bottom:10px}
+a{display:inline-block;margin-top:12px;padding:10px 20px;border:2px solid var(--n);border-radius:99px;color:var(--n);text-decoration:none}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px}dd{text-align:right;color:var(--n)}
+ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff1c}
+</style></head><body>
+<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M640 70a40 40 0 1 0 45 55 32 32 0 0 1-45-55"/>
+<path d="M90 90q-35 0-30-25t35-18q10-30 45-20t30 30q35-5 30 20t-35 13z"/>
+<path fill="#0b3b36" d="M0 280Q130 150 280 260T560 230T800 220V400H0"/>
+<path fill="#092d27" d="M0 330Q200 250 420 340T800 300V400H0"/>
+<path d="M370 400q90-35 20-60t20-45M450 400q60-45-20-65t-5-40"/>
+<path fill="#0b3b36" d="M100 340v-40q-45 0-35-35 0-40 40-35 45-5 40 38 8 34-32 32v40M690 320v-50l-35 0 40-75 40 75-32 0v50"/>
+</svg>
+<main>
+<section><h1 id="name">Waking up…</h1><p id="state">Connecting to the bot</p><a id="open" hidden>Open in Telegram</a></section>
+<section><h2>Bot details</h2><dl id="details"></dl></section>
+<section><h2>Recent activity</h2><ul id="feed"></ul></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), el=(t,x)=>{const n=document.createElement(t);n.textContent=x;return n};
+async function load(){
+ try{
+  const d=await (await fetch('/api/status')).json(), b=d.bot, s=d.uptime;
+  $('name').textContent=b.first_name; $('state').textContent='🟢 Online';
+  $('open').hidden=false; $('open').href='https://t.me/'+b.username;
+  const rows={'Username':'@'+b.username,'Bot ID':b.id,'Can join groups':b.can_join_groups?'Yes':'No',
+   'Reads all group messages':b.can_read_all_group_messages?'Yes':'No','Inline mode':b.supports_inline_queries?'On':'Off',
+   'Uptime':`${Math.floor(s/3600)}h ${Math.floor(s/60)%60}m ${s%60}s`,'Users since restart':d.users,'Actions handled':d.actions,'Errors':d.errors};
+  $('details').replaceChildren(...Object.entries(rows).flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
+  $('feed').replaceChildren(...(d.feed.length?d.feed.map(f=>{const li=el('li','');li.append(el('span',f.what),el('span',new Date(f.t*1000).toLocaleTimeString()));return li}):[el('li','No activity yet. Send /start to the bot.')]));
+ }catch(e){$('state').textContent='🔴 Offline. Retrying…'}
+}
+load();setInterval(load,4000);
+</script></body></html>
