@@ -22,7 +22,7 @@ LANGS = {"hi": 1, "ru": 2, "zh": 3}  # English is the default
 TABLE = [row.split("|") for row in """👑 Premium  Yes|👑 प्रीमियम  हाँ|👑 Премиум  Да|👑 高级会员  是
 👑 Premium  No|👑 प्रीमियम  नहीं|👑 Премиум  Нет|👑 高级会员  否
 🔗 Username|🔗 यूज़रनेम|🔗 Юзернейм|🔗 用户名
-🌐 Language|🌐 भाषा|🌐 Язык|🌐 语言
+🇬🇧 Language|🇮🇳 भाषा|🇷🇺 Язык|🇨🇳 语言
 🖼 Photos|🖼 फ़ोटो|🖼 Фото|🖼 头像
 🎂 Birthday|🎂 जन्मदिन|🎂 День рождения|🎂 生日
 📅 Joined|📅 जुड़े|📅 Регистрация|📅 注册时间
